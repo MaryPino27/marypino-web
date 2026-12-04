@@ -129,6 +129,7 @@ header::after{content:"";display:block;height:12px;background:var(--sea);opacity
 .reserve{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:14px;font-weight:600;font-size:1rem;cursor:pointer;width:100%}
 .reserve:hover{filter:brightness(1.08)}
 .note{text-align:center;font-size:.85rem;color:var(--muted)}
+.note.alt{margin-top:4px}.note.alt a{color:inherit;text-decoration:underline}
 .lines{display:grid;gap:10px;font-size:.95rem}
 .lines div{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 .lines span:first-child{text-decoration:underline}
@@ -136,6 +137,7 @@ header::after{content:"";display:block;height:12px;background:var(--sea);opacity
 .lines .tot span:first-child{text-decoration:none}
 .msg{font-size:.85rem;padding:12px;border-radius:10px;background:var(--soft);display:grid;gap:6px}
 .msg code{font-size:.75rem;word-break:break-all}
+.msg[hidden]{display:none}
 .save{display:flex;gap:10px;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:12px}
 .save b{color:var(--ink)}
 @media (max-width:900px){.side{padding-top:28px}.card{position:static;box-shadow:none}}
@@ -357,7 +359,7 @@ img{max-width:100%;height:auto}
         <div><svg class="i"><use href="#i-beach"/></svg><p><b>A un paseo de la playa</b><span>Las dunas y la playa del Carabassí están a solo 1 km de la casa, y la Sierra de Santa Pola empieza junto a Gran Alacant.</span></p></div>
         <div><svg class="i"><use href="#i-pin"/></svg><p><b>Todo a mano</b><span>Parada de autobús en la puerta de la urbanización y bares y restaurantes a pocos metros de la vivienda.</span></p></div>
         <div><svg class="i"><use href="#i-key"/></svg><p><b>Llegada autónoma</b><span>Cerradura con teclado: entras sin esperas entre las 16:00 y las 23:00.</span></p></div>
-        <div><svg class="i"><use href="#i-cal"/></svg><p><b>Reserva directa con el propietario</b><span>Sin comisiones de plataforma. Escríbenos por WhatsApp y te respondemos con precio y disponibilidad.</span></p></div>
+        <div><svg class="i"><use href="#i-cal"/></svg><p><b>Reserva directa con el propietario</b><span>Sin comisiones de plataforma. Elige fechas, mira el precio al momento y paga de forma segura. Si tienes dudas, escríbenos por WhatsApp.</span></p></div>
       </div>
 
       <div class="block desc">
@@ -530,6 +532,7 @@ img{max-width:100%;height:auto}
         </form>
         <button class="reserve" type="submit" form="bk">Reservar</button>
         <p class="note">No se te cobrará nada todavía</p>
+        <p class="note alt">¿Dudas? <a href="https://wa.me/34656592886" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
         <div class="lines" id="lines"></div>
         <div class="msg" id="msg" hidden></div>
       </div>
@@ -557,8 +560,8 @@ img{max-width:100%;height:auto}
 <script>
 // ===== Configuración (sustituir) =====
 const CONFIG={
-  avaibookId:'',            // ID de alojamiento en Avaibook (pendiente). Vacío = reservas por WhatsApp
-  precioNoche:null,         // pendiente de fijar con Avaibook. null = 'Consultar precio'
+  avaibookId:'409911',      // ID público del alojamiento en el motor de Avaibook. Vacío = reservas por WhatsApp
+  precioNoche:null,         // null = el precio lo calcula el motor de Avaibook según fechas
   limpieza:null,            // pendiente
   whatsapp:'34656592886',
   minNoches:1               // estancia mínima (pendiente de fijar)
@@ -596,6 +599,7 @@ const lines=document.getElementById('lines'),msg=document.getElementById('msg');
 fin.value=day(21);fout.value=day(26);fin.min=day(0);fout.min=day(1);
 const hayPrecio=typeof CONFIG.precioNoche==='number';
 if(hayPrecio){document.getElementById('ppn').textContent=eur(CONFIG.precioNoche);document.getElementById('h-price').textContent=eur(CONFIG.precioNoche);document.getElementById('mb-price').textContent=eur(CONFIG.precioNoche)+' noche';}
+else if(CONFIG.avaibookId){document.getElementById('ppn').textContent='Precio según fechas';document.getElementById('h-price').textContent='Reserva directa';document.getElementById('mb-price').textContent='Reserva directa';document.querySelectorAll('.price small,.hbook small').forEach(x=>x.hidden=true);document.querySelector('#reservar .note').textContent='Verás el precio final antes de pagar, con pago seguro de Avaibook';}
 else{document.getElementById('ppn').textContent='Consultar precio';document.getElementById('h-price').textContent='Consultar';document.getElementById('mb-price').textContent='Consultar precio';document.querySelectorAll('.price small,.hbook small').forEach(x=>x.hidden=true);document.querySelector('#reservar .note').textContent='Te respondemos con el precio y la disponibilidad';}
 {const links=[...document.querySelectorAll('.secnav a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&io.observe(t)})}
 function nights(){return Math.round((new Date(fout.value)-new Date(fin.value))/864e5)}
@@ -604,7 +608,7 @@ function calc(){
   const fmt=v=>new Date(v).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   if(!(n>0)){lines.innerHTML='<div><span style="text-decoration:none;color:var(--muted)">Elige una fecha de salida posterior a la llegada.</span></div>';return}
   document.getElementById('mb-dates').textContent=`${fmt(fin.value)} – ${fmt(fout.value)}`;
-  if(!hayPrecio){lines.innerHTML=`<div><span style="text-decoration:none;color:var(--muted)">${n} noches. El precio depende de las fechas: pulsa Reservar y te lo confirmamos por WhatsApp.</span></div>`;return}
+  if(!hayPrecio){lines.innerHTML=`<div><span style="text-decoration:none;color:var(--muted)">${n} noches. ${CONFIG.avaibookId?'Pulsa Reservar para ver el precio exacto y la disponibilidad.':'El precio depende de las fechas: pulsa Reservar y te lo confirmamos por WhatsApp.'}</span></div>`;return}
   const base=n*CONFIG.precioNoche,tot=base+CONFIG.limpieza;
   lines.innerHTML=`<div><span>${eur(CONFIG.precioNoche)} x ${n} noches</span><span>${eur(base)}</span></div>
     <div><span>Gastos de limpieza</span><span>${eur(CONFIG.limpieza)}</span></div>
@@ -618,8 +622,12 @@ document.getElementById('bk').addEventListener('submit',e=>{
   if(!(n>0)){msg.textContent='La fecha de salida debe ser posterior a la de llegada.';return}
   if(n<CONFIG.minNoches){msg.textContent=`La estancia mínima es de ${CONFIG.minNoches} noches.`;return}
   if(!CONFIG.avaibookId){const fmt=v=>new Date(v).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});const t=`Hola, me interesa Sierra Mar del ${fmt(fin.value)} al ${fmt(fout.value)} (${n} noches) para ${fg.value} ${fg.value==='1'?'persona':'personas'}. ¿Está disponible y qué precio tiene?`;msg.innerHTML=`Te abrimos WhatsApp con tu consulta. Si no se abre, escríbenos al <a href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">656 592 886</a> o a <a href="mailto:admin@marypino.es">admin@marypino.es</a>.`;window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`,'_blank','noopener');return}
-  const url=`https://www.avaibook.com/reservas/nueva_reserva.php?cod_alojamiento=${CONFIG.avaibookId}&f_ini=${fin.value}&f_fin=${fout.value}&adultos=${fg.value}&lang=es`;
-  msg.innerHTML=`<b>Simulación.</b> En la web real, este botón abrirá el pago seguro de Avaibook con las fechas ya elegidas.<span class="ph-tag">Parámetros por confirmar con Avaibook</span><code>${url}</code>`;
+  // Motor de reservas de Avaibook: abre con las fechas ya elegidas; el número de huéspedes se confirma allí
+  const idiomas=['es','en','ca','de','it','fr','pt','nl','ru'],nav=(navigator.language||'es').slice(0,2).toLowerCase();
+  const lang=idiomas.includes(nav)?nav:'en';
+  const url=`https://www.avaibook.com/reservas/nueva_reserva.php?cod_alojamiento=${encodeURIComponent(CONFIG.avaibookId)}&f_ini=${fin.value}&f_fin=${fout.value}&lang=${lang}`;
+  msg.textContent='Abriendo la reserva segura…';
+  location.href=url;
 });
 
 // Pequeñas interacciones
