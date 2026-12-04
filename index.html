@@ -167,6 +167,7 @@ header::after{content:"";display:block;height:12px;background:var(--sea);opacity
 .near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .near div{display:grid;gap:2px}
 .near b{font-variant-numeric:tabular-nums}
+.note-near{font-size:.85rem;color:var(--muted);margin-top:10px}
 .near span{color:var(--muted);font-size:.88rem}
 @media (max-width:720px){.near{grid-template-columns:1fr 1fr}}
 
@@ -309,7 +310,7 @@ img{max-width:100%;height:auto}
 <main class="wrap">
   <div style="display:flex;flex-direction:column">
     <div class="title">
-      <h1>Casa con terraza y piscina cerca de la playa en Sierra Mar</h1>
+      <h1>Casa con terraza y piscina comunitaria, a 1 km de la playa</h1>
       <div class="meta">
         <div class="meta-l">
           <span class="new">Nuevo</span>
@@ -341,11 +342,11 @@ img{max-width:100%;height:auto}
       </div>
 
       <div class="block">
-        <div class="host-mini"><div class="avatar"><svg class="i"><use href="#i-home"/></svg></div><div><b>Anfitrión: <span class="ph" title="Tu nombre o el de la gestión">Adrián</span></b><br><span>Propietario · te atiende directamente</span></div></div>
+        <div class="host-mini"><div class="avatar"><svg class="i"><use href="#i-home"/></svg></div><div><b>Anfitrión: Adrián</b><br><span>Propietario · te atiende directamente</span></div></div>
       </div>
 
       <div class="block hl">
-        <div><svg class="i"><use href="#i-beach"/></svg><p><b>A un paseo de la playa</b><span>Las dunas del Carabassí están a solo 1 km de la casa, y el parque de la Sierra de Santa Pola a unos 5 minutos a pie.</span></p></div>
+        <div><svg class="i"><use href="#i-beach"/></svg><p><b>A un paseo de la playa</b><span>Las dunas y la playa del Carabassí están a solo 1 km de la casa, y la Sierra de Santa Pola empieza junto a Gran Alacant.</span></p></div>
         <div><svg class="i"><use href="#i-pin"/></svg><p><b>Todo a mano</b><span>Parada de autobús en la puerta de la urbanización y bares y restaurantes a pocos metros de la vivienda.</span></p></div>
         <div><svg class="i"><use href="#i-key"/></svg><p><b>Llegada autónoma</b><span>Cerradura con teclado: entras sin esperas entre las 16:00 y las 23:00.</span></p></div>
         <div><svg class="i"><use href="#i-cal"/></svg><p><b>Cancelación gratuita hasta 14 días antes</b><span>Política de ejemplo, para ajustar en Avaibook.</span></p></div>
@@ -353,7 +354,7 @@ img{max-width:100%;height:auto}
 
       <div class="block desc">
         <p>Casa de vacaciones de dos plantas en la urbanización Sierra Mar, en Gran Alacant, pensada para familias y grupos de hasta 7 personas. El salón, el comedor y la cocina equipada forman un espacio abierto y luminoso con salida directa a una terraza privada, con mesa exterior y una pequeña barbacoa. Tiene dos dormitorios, un baño completo con bañera y un aseo, aire acondicionado y wifi.</p>
-        <p>Dentro de la urbanización hay piscina comunitaria y pistas de tenis y baloncesto, de uso compartido con los vecinos, además de bares y restaurantes a pocos metros. El aeropuerto de Alicante-Elche está a unos 10 minutos en coche.</p>
+        <p>Dentro de la urbanización hay piscina comunitaria y pistas de tenis y baloncesto, de uso compartido con los vecinos, además de bares y restaurantes a pocos metros. El aeropuerto de Alicante-Elche está a unos 10 km, unos 12 minutos en coche.</p>
       </div>
 
       <div class="block" id="dormir">
@@ -368,7 +369,7 @@ img{max-width:100%;height:auto}
       <div class="block" id="servicios">
         <h2>Qué ofrece este alojamiento</h2>
         <div class="amen">
-          <div><svg class="i"><use href="#i-wifi"/></svg>Wifi rápido</div>
+          <div><svg class="i"><use href="#i-wifi"/></svg>Wifi</div>
           <div><svg class="i"><use href="#i-snow"/></svg>Aire acondicionado</div>
           <div><svg class="i"><use href="#i-pot"/></svg>Cocina equipada</div>
           <div><svg class="i"><use href="#i-car"/></svg>Aparcamiento gratuito en la urbanización</div>
@@ -404,10 +405,12 @@ img{max-width:100%;height:auto}
         </div>
         <div class="near">
           <div><b>1 km</b><span>Dunas y playa del Carabassí</span></div>
-          <div><b class="ph" title="Aproximado">10 min</b><span>Aeropuerto Alicante-Elche</span></div>
-          <div><b class="ph" title="Aproximado">15 min</b><span>Puerto de Santa Pola · Tabarca</span></div>
-          <div><b class="ph" title="Aproximado">20 min</b><span>Centro de Alicante</span></div>
+          <div><b>10 km · 12 min</b><span>Aeropuerto Alicante-Elche</span></div>
+          <div><b>8 km · 10 min</b><span>Santa Pola: centro y puerto (barcos a Tabarca)</span></div>
+          <div><b>19 km · 20 min</b><span>Centro de Alicante</span></div>
+          <div><b>22 km · 25 min</b><span>Elche</span></div>
         </div>
+        <p class="note-near">Distancias por carretera y tiempos en coche aproximados, sin tráfico.</p>
         <p><a href="https://www.google.com/maps/search/Gran+Alacant,+Santa+Pola" target="_blank" rel="noopener">Ver Gran Alacant en Google Maps</a></p>
       </section>
 
@@ -438,7 +441,7 @@ img{max-width:100%;height:auto}
           </div>
           <div class="tcard">
             <h3><span class="line">Líneas 3 y 8</span>Santa Pola: centro, puerto y Tabarca</h3>
-            <p>Las dos líneas unen Gran Alacant con la estación de autobuses de Santa Pola en unos 5 minutos. Desde el puerto de Santa Pola salen los barcos a la isla de Tabarca.</p>
+            <p>Las dos líneas unen Gran Alacant con la estación de autobuses de Santa Pola en unos 5-10 minutos. Desde el puerto de Santa Pola salen los barcos a la isla de Tabarca.</p>
             <a class="src" href="https://www.estacionsantapola.es/" target="_blank" rel="noopener">Estación de autobuses de Santa Pola</a>
           </div>
           <div class="tcard">
@@ -466,7 +469,7 @@ img{max-width:100%;height:auto}
         <h2>Conoce a tu anfitrión</h2>
         <div class="hostcard">
           <div class="hc">
-            <div style="display:grid;gap:8px;justify-items:center;text-align:center"><div class="avatar"><svg class="i" style="width:44px;height:44px"><use href="#i-home"/></svg></div><b style="font-size:1.4rem" class="ph" title="Tu nombre">Adrián</b><span style="font-size:.8rem;color:var(--muted)">Propietario</span></div>
+            <div style="display:grid;gap:8px;justify-items:center;text-align:center"><div class="avatar"><svg class="i" style="width:44px;height:44px"><use href="#i-home"/></svg></div><b style="font-size:1.4rem">Adrián</b><span style="font-size:.8rem;color:var(--muted)">Propietario</span></div>
             <div class="hc-stats">
               <div><b>&lt; 1 h</b><span>Tiempo de respuesta</span></div>
               <div><b class="ph" title="Confirmar">ES · EN</b><span>Idiomas</span></div>
@@ -485,12 +488,12 @@ img{max-width:100%;height:auto}
         <h2>Qué debes saber</h2>
         <div class="rules">
           <div><h3>Normas de la casa</h3><ul>
-            <li>Llegada de 16:00 a 23:00, con cerradura con teclado</li>
-            <li>Salida antes de las 11:00</li>
+            <li>Entrada (check-in) de 16:00 a 23:00, con cerradura con teclado</li>
+            <li>Salida (check-out) antes de las 11:00</li>
             <li>La puerta de la urbanización se cierra de 2:00 a 8:00; en la casa tienes una llave para abrirla</li>
             <li>Máximo 7 huéspedes</li>
             <li>No se admiten mascotas</li>
-            <li><span class="ph" title="Confirmar">No se permiten fiestas ni eventos</span></li>
+            <li><b>Prohibido hacer fiestas y eventos</b></li>
             <li><span class="ph" title="Confirmar">Horas de silencio: 23:00 – 8:00</span></li>
           </ul></div>
           <div><h3>Seguridad y propiedad</h3><ul>
