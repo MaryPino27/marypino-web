@@ -1,5 +1,11 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sierra Mar: casa para 7 personas en Gran Alacant (Santa Pola), con piscina, pista de tenis y la playa del Carabassí a 1 km. Reserva directa.">
+<meta name="theme-color" content="#ffffff">
 <title>Sierra Mar</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -246,7 +252,23 @@ footer{background:var(--soft);border-top:3px solid var(--sea);padding-block:28px
 @media (max-width:600px){.gal-grid{grid-template-columns:1fr}.gal-grid img.wide{grid-column:auto}}
 .new{font-size:.78rem;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .avatar svg.i{stroke:#fff}
+/* Ajustes para móvil */
+html,body{overflow-x:clip}
+img{max-width:100%;height:auto}
+@media (max-width:900px){
+  .picker input,.picker select{font-size:16px;min-height:32px;min-width:0}
+  .picker .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .picker label{min-width:0}
+  .side,.card{min-width:0}
+  .card{padding:20px 16px}
+  .legend{display:none}
+  footer a{display:inline-block;padding:8px 4px}
+  .src{display:inline-block;padding:6px 0}
+  #share,#fav{min-height:40px}
+}
 </style>
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -467,13 +489,13 @@ footer{background:var(--soft);border-top:3px solid var(--sea);padding-block:28px
             <li>Salida antes de las 11:00</li>
             <li>La puerta de la urbanización se cierra de 2:00 a 8:00; en la casa tienes una llave para abrirla</li>
             <li>Máximo 7 huéspedes</li>
-            <li>No se admiten mascotas <span class="ph-tag">¿?</span></li>
+            <li>No se admiten mascotas</li>
             <li><span class="ph" title="Confirmar">No se permiten fiestas ni eventos</span></li>
             <li><span class="ph" title="Confirmar">Horas de silencio: 23:00 – 8:00</span></li>
           </ul></div>
           <div><h3>Seguridad y propiedad</h3><ul>
-            <li><span class="ph" title="El anuncio actual indica que no hay: confirmar">Detector de humo</span></li>
-            <li><span class="ph" title="Confirmar">Extintor y botiquín</span></li>
+            <li>La vivienda no dispone de detector de humo</li>
+            <li>No hay extintor ni botiquín en la vivienda</li>
             <li>Medidor de nivel de ruido en la vivienda</li>
             <li>Escalera entre las dos plantas</li>
             <li>Registro obligatorio de viajeros (documento de identidad)</li>
@@ -598,3 +620,5 @@ fav.addEventListener('click',()=>{const on=fav.getAttribute('aria-pressed')!=='t
 document.getElementById('share').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.lastChild.textContent='Enlace copiado'}catch{b.lastChild.textContent='Copia la URL del navegador'}});
 document.getElementById('legend-x').addEventListener('click',()=>{document.getElementById('legend').hidden=true});
 </script>
+</body>
+</html>
