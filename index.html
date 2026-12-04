@@ -549,7 +549,6 @@ img{max-width:100%;height:auto}
   <div class="gal-body" id="gal-body"></div>
 </dialog>
 
-<aside class="legend" id="legend"><button type="button" id="legend-x" aria-label="Cerrar leyenda">×</button><b>Web de prueba.</b> Lo subrayado en naranja son datos de ejemplo. Las fotos ya son las reales de la vivienda.</aside>
 
 <script>
 // ===== Configuración (sustituir) =====
@@ -623,7 +622,6 @@ document.getElementById('bk').addEventListener('submit',e=>{
 const fav=document.getElementById('fav');
 fav.addEventListener('click',()=>{const on=fav.getAttribute('aria-pressed')!=='true';fav.setAttribute('aria-pressed',on);fav.lastChild.textContent=on?'Guardado':'Guardar';fav.querySelector('svg').style.fill=on?'var(--salt)':'none'});
 document.getElementById('share').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(location.href);b.lastChild.textContent='Enlace copiado'}catch{b.lastChild.textContent='Copia la URL del navegador'}});
-document.getElementById('legend-x').addEventListener('click',()=>{document.getElementById('legend').hidden=true});
 </script>
 </body>
 </html>
