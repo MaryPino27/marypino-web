@@ -253,6 +253,13 @@ footer{background:var(--soft);border-top:3px solid var(--sea);padding-block:28px
 @media (max-width:600px){.gal-grid{grid-template-columns:1fr}.gal-grid img.wide{grid-column:auto}}
 .new{font-size:.78rem;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .avatar svg.i{stroke:#fff}
+.carta{border-left:3px solid var(--sea, #2a7fa8);padding:4px 0 4px 20px;display:grid;gap:12px;max-width:62ch}
+.carta p{margin:0;line-height:1.6}
+.carta .firma{font-family:var(--display, inherit);font-weight:700;font-size:1.25rem}
+.contacto{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.cbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600}
+.cbtn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cnote{font-size:.88rem;color:var(--muted)}
 /* Ajustes para móvil */
 html,body{overflow-x:clip}
 img{max-width:100%;height:auto}
@@ -301,7 +308,7 @@ img{max-width:100%;height:auto}
   <div class="wrap nav">
     <a class="logo" href="#"><i></i>Sierra Mar</a>
     <nav class="secnav" aria-label="Secciones">
-      <a href="#mosaic">Fotos</a><a href="#dormir">Dormitorios</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a><a href="#transporte">Cómo llegar</a><a href="#anfitrion">Anfitrión</a><a href="#normas">Normas</a>
+      <a href="#mosaic">Fotos</a><a href="#dormir">Dormitorios</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a><a href="#transporte">Cómo llegar</a><a href="#anfitrion">Sobre mí</a><a href="#normas">Normas</a>
     </nav>
     <a class="hbook" href="#reservar"><span id="h-price">85 €</span><small>noche</small><b>Reservar</b></a>
   </div>
@@ -342,7 +349,7 @@ img{max-width:100%;height:auto}
       </div>
 
       <div class="block">
-        <div class="host-mini"><div class="avatar"><svg class="i"><use href="#i-home"/></svg></div><div><b>Anfitrión: Adrián</b><br><span>Propietario · te atiende directamente</span></div></div>
+        <div class="host-mini"><div class="avatar"><svg class="i"><use href="#i-home"/></svg></div><div><b>Gestionada por su propietario, Adrián</b><br><span>Hablas directamente con él</span></div></div>
       </div>
 
       <div class="block hl">
@@ -466,21 +473,17 @@ img{max-width:100%;height:auto}
       </section>
 
       <section class="block sec" id="anfitrion">
-        <h2>Conoce a tu anfitrión</h2>
-        <div class="hostcard">
-          <div class="hc">
-            <div style="display:grid;gap:8px;justify-items:center;text-align:center"><div class="avatar"><svg class="i" style="width:44px;height:44px"><use href="#i-home"/></svg></div><b style="font-size:1.4rem">Adrián</b><span style="font-size:.8rem;color:var(--muted)">Propietario</span></div>
-            <div class="hc-stats">
-              <div><b>&lt; 1 h</b><span>Tiempo de respuesta</span></div>
-              <div><b>Español · Inglés</b><span>Idiomas</span></div>
-              <div><b>2026</b><span>Anfitrión desde</span></div>
-            </div>
+        <h2>Un saludo de Adrián</h2>
+        <div class="carta">
+          <p>¡Hola! Soy Adrián y Sierra Mar es mi casa en Gran Alacant. La gestiono yo mismo, sin agencias ni intermediarios, así que cuando me escribas hablarás directamente conmigo.</p>
+          <p>Me encanta viajar, y por eso sé lo que se agradece al llegar a un sitio nuevo: una casa limpia, cómoda y con lo necesario, y alguien que te eche una mano si hace falta. Eso es lo que intento ofrecer.</p>
+          <p>Mi única ilusión es que te sientas como en casa. Si quieres ideas de playas, restaurantes o excursiones por la zona, pregúntame sin problema.</p>
+          <p class="firma">Adrián</p>
+          <div class="contacto">
+            <a class="cbtn" href="https://wa.me/34656592886" target="_blank" rel="noopener">WhatsApp 656 592 886</a>
+            <a class="cbtn alt" href="mailto:admin@marypino.es">admin@marypino.es</a>
           </div>
-          <div class="hostinfo">
-            <p><b>Sobre mí.</b> <span class="ph" title="Texto de ejemplo: escríbelo con tu voz">Gestiono yo mismo la vivienda y me gusta que los huéspedes se sientan en casa. Te recomiendo con gusto restaurantes, playas y excursiones por la zona.</span></p>
-                    <p><b>Índice de respuesta:</b> 100 % · <b>Responde</b> en menos de una hora</p>
-            <p>Teléfono / WhatsApp: <a href="tel:+34656592886">656 592 886</a> (<a href="https://wa.me/34656592886" target="_blank" rel="noopener">WhatsApp</a>) · Email: <a href="mailto:admin@marypino.es">admin@marypino.es</a></p>
-          </div>
+          <p class="cnote">Hablo español e inglés.</p>
         </div>
       </section>
 
