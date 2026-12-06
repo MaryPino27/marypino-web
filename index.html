@@ -6,6 +6,9 @@
 <meta name="description" content="Sierra Mar: casa para 7 personas en Gran Alacant (Santa Pola), con piscina, pista de tenis y la playa del Carabassí a 1 km. Reserva directa.">
 <meta name="theme-color" content="#ffffff">
 <title>Sierra Mar</title>
+<link rel="icon" href="/logo/mar-y-pino-simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -48,6 +51,7 @@ html{scroll-padding-top:96px;scroll-behavior:smooth}
 .hbook{display:flex;align-items:baseline;gap:6px;text-decoration:none;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:8px 8px 8px 16px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hbook span{font-weight:700}.hbook small{font-size:.75rem;opacity:.85}
 .hbook b{background:var(--accent-ink);color:var(--accent);border-radius:999px;padding:4px 12px;margin-left:6px;font-size:.88rem}
+.secnav a:nth-child(7){display:none}
 @media (max-width:1060px){.secnav a:nth-child(n+6){display:none}}
 @media (max-width:900px){header{position:static}.secnav,.hbook{display:none}html{scroll-padding-top:16px}}
 header::after{content:"";display:block;height:12px;background:var(--sea);opacity:.7;
@@ -55,7 +59,10 @@ header::after{content:"";display:block;height:12px;background:var(--sea);opacity
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") repeat-x}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px}
 .logo{font-family:var(--display);font-weight:700;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--accent)}
-.logo i{width:12px;height:12px;border-radius:50%;background:var(--salt)}
+.logo img{height:44px;width:auto;display:block}.logo .lw{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo .lb{display:none}:root:not([data-theme="light"]) .logo .lw{display:block}}
+:root[data-theme="dark"] .logo .lb{display:none}:root[data-theme="dark"] .logo .lw{display:block}
+@media (max-width:480px){.logo img{height:38px}}
 .nav-r{display:flex;gap:8px;align-items:center;font-size:.9rem}
 .chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface);cursor:pointer;text-decoration:none}
 .chip,.logo{white-space:nowrap}
@@ -322,7 +329,7 @@ img{max-width:100%;height:auto}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#"><i></i>Sierra Mar</a>
+    <a class="logo" href="#" aria-label="Mar y Pino · Sierra Mar"><img class="lb" src="/logo/mar-y-pino-horizontal.svg" alt="Mar y Pino" width="184" height="44"><img class="lw" src="/logo/mar-y-pino-horizontal-blanco.svg" alt="" width="184" height="44"></a>
     <nav class="secnav" aria-label="Secciones">
       <a href="#mosaic">Fotos</a><a href="#dormir">Dormitorios</a><a href="#servicios">Servicios</a><a href="#disponibilidad">Disponibilidad</a><a href="#ubicacion">Ubicación</a><a href="#transporte">Cómo llegar</a><a href="#anfitrion">Sobre mí</a><a href="#normas">Normas</a>
     </nav>
