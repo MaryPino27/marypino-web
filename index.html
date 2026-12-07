@@ -7,9 +7,13 @@
 <meta name="theme-color" content="#ffffff">
 <title>Casa con piscina en Gran Alacant (Santa Pola) para 7 · Sierra Mar</title>
 <link rel="canonical" href="https://marypino.es/">
+<link rel="alternate" hreflang="es" href="https://marypino.es/">
+<link rel="alternate" hreflang="en" href="https://marypino.es/en/">
+<link rel="alternate" hreflang="x-default" href="https://marypino.es/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mar y Pino">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://marypino.es/">
 <meta property="og:title" content="Sierra Mar · Casa con piscina en Gran Alacant (Santa Pola)">
 <meta property="og:description" content="Casa para 7 personas con terraza privada, piscina comunitaria y la playa del Carabassí a 1 km. Reserva directa con el propietario.">
@@ -148,10 +152,9 @@
 <link rel="icon" href="/logo/mar-y-pino-simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fuentes/instrument-sans-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="fotos/piscina-urbanizacion.jpg" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
 <style>
 /* Layout: ficha de anuncio vacacional. Mosaico de fotos arriba; debajo, contenido a la izquierda y tarjeta de reserva fija a la derecha. Azul mar con acento rosa salina. */
 :root{
@@ -207,6 +210,8 @@ header::after{content:"";display:block;height:12px;background:var(--sea);opacity
 .nav-r{display:flex;gap:8px;align-items:center;font-size:.9rem}
 .chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface);cursor:pointer;text-decoration:none}
 .chip,.logo{white-space:nowrap}
+.chip.lang{font-size:.85rem;font-weight:600;color:var(--ink);margin-left:auto}
+@media (min-width:901px){.chip.lang{margin-left:0}}
 @media (max-width:480px){.chip-opt{display:none}}
 
 /* Título */
@@ -474,6 +479,7 @@ img{max-width:100%;height:auto}
     <nav class="secnav" aria-label="Secciones">
       <a href="#mosaic">Fotos</a><a href="#dormir">Dormitorios</a><a href="#servicios">Servicios</a><a href="#disponibilidad">Disponibilidad</a><a href="#ubicacion">Ubicación</a><a href="#transporte">Cómo llegar</a><a href="#anfitrion">Sobre mí</a><a href="#normas">Normas</a>
     </nav>
+    <a class="chip lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
     <a class="hbook" href="#reservar"><span id="h-price">85 €</span><small>noche</small><b>Reservar</b></a>
   </div>
 </header>
@@ -717,7 +723,7 @@ img{max-width:100%;height:auto}
 <footer>
   <div class="wrap foot">
     <span>Sierra Mar · Calle Río Manzanares, 20, 03130 Gran Alacant (Santa Pola) · Registro VUT Comunitat Valenciana: CV-VUT0520390-A · Registro nacional: <span style="word-break:break-all">ESFCNT00000303700019359000000000000000000000000000009</span></span>
-    <span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a> · <a href="#">Cookies</a></span>
+    <span><a href="/en/" hreflang="en" lang="en">English</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></span>
   </div>
 </footer>
 
