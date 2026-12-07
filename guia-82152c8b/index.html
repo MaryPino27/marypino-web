@@ -44,6 +44,9 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hero{position:relative}
 .hero img{display:block;width:100%;height:min(58vw,360px);object-fit:cover}
 .hero-txt{padding-block:22px 6px;display:grid;gap:8px}
+.glogo{display:block;line-height:0}.glogo img{height:40px;width:auto}.glogo .lw{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .glogo .lb{display:none}:root:not([data-theme="light"]) .glogo .lw{display:inline}}
+:root[data-theme="dark"] .glogo .lb{display:none}:root[data-theme="dark"] .glogo .lw{display:inline}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .langsel{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem}
 .langsel select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
@@ -148,6 +151,7 @@ footer{padding-block:40px 48px;color:var(--muted);font-size:.85rem;display:grid;
 </div>
 
 <div class="wrap hero-txt">
+  <a class="glogo" href="/" aria-label="Mar y Pino"><img class="lb" src="/logo/mar-y-pino-horizontal.svg" alt="Mar y Pino" width="167" height="40"><img class="lw" src="/logo/mar-y-pino-horizontal-blanco.svg" alt="" width="167" height="40"></a>
   <div class="toprow">
     <p class="eyebrow">Gran Alacant · Santa Pola</p>
     <label class="langsel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
