@@ -1,0 +1,116 @@
+/* Capa visual "más atractiva" (dic-2026). Se carga después del estilo base de cada página. Colores de la marca Mar y Pino. */
+:root{--pino:#2f6b4f;--arena:#e3a857;--crema:#f6efe2;--crema-2:#fbf7ef;--mar-claro:#e6f2f7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pino:#8cc7a6;--arena:#f0c27f;--crema:#1b2730;--crema-2:#16222a;--mar-claro:#1a2b35}}
+:root[data-theme="dark"]{--pino:#8cc7a6;--arena:#f0c27f;--crema:#1b2730;--crema-2:#16222a;--mar-claro:#1a2b35}
+
+body{margin:0}
+
+/* Títulos con la tipografía de la marca */
+h2{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:var(--accent)}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.015em}
+.kicker{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pino)}
+.kicker::before{content:"";width:22px;height:2px;background:var(--arena);border-radius:2px}
+
+/* Datos rápidos bajo el título */
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.facts span{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--mar-claro);color:var(--ink);font-size:.88rem;font-weight:600}
+.facts svg.i{width:17px;height:17px;color:var(--accent)}
+.facts span:nth-child(3){background:var(--crema)}.facts span:nth-child(3) svg.i{color:#b9772a}
+.facts span:nth-child(4){background:color-mix(in srgb,var(--pino) 14%,transparent)}.facts span:nth-child(4) svg.i{color:var(--pino)}
+
+/* Mosaico: zoom suave al pasar el ratón */
+.mosaic{border-radius:20px;box-shadow:0 14px 40px rgba(20,35,45,.14)}
+.photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .2s}
+.photo:hover img{transform:scale(1.04);filter:none}
+.photo .cap{backdrop-filter:blur(4px);background:rgba(10,25,35,.35);border-radius:999px;padding:3px 10px}
+.all{border-radius:999px;border-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+
+/* Móvil: carrusel deslizable con todas las fotos del mosaico */
+.swipe-hint{display:none}
+@media (max-width:740px){
+  .mosaic{border-radius:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:auto;box-shadow:none;gap:0}
+  .mosaic::-webkit-scrollbar{display:none}
+  .mosaic .photo,.mosaic .photo:not(:first-child){display:block;flex:0 0 100%;aspect-ratio:4/3;scroll-snap-align:start}
+  .mosaic .all{display:none}
+  .swipe-hint{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);padding-top:8px}
+  .swipe-hint button{background:none;border:0;padding:6px 0;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.85rem}
+}
+
+/* Destacados en tarjetas con icono de color */
+.block.hl{grid-template-columns:1fr 1fr;gap:14px}
+.hl > div{grid-template-columns:44px 1fr;gap:14px;padding:16px;border-radius:16px;background:var(--crema-2);border:1px solid color-mix(in srgb,var(--arena) 25%,var(--line))}
+.hl > div > svg.i{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--surface);color:var(--accent);box-shadow:0 2px 8px rgba(20,35,45,.08)}
+.hl > div:nth-child(2) > svg.i{color:var(--pino)}
+.hl > div:nth-child(3) > svg.i{color:#b9772a}
+.hl b{font-family:var(--display);font-size:1.02rem}
+@media (max-width:600px){.block.hl{grid-template-columns:1fr}}
+
+/* Dormitorios y servicios */
+.room{border:0;padding:0;background:none}
+.room img{aspect-ratio:4/3;border-radius:14px;transition:transform .4s}
+.room img:hover{transform:translateY(-3px)}
+.room b{font-family:var(--display);font-size:1.05rem}
+.amen div > svg.i{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--mar-claro);color:var(--accent)}
+.btn-out{border-radius:999px;border-width:1.5px}
+.btn-out:hover{background:var(--mar-claro)}
+
+/* Tarjeta de reserva con cabecera de marca */
+.card{border:0;border-radius:20px;box-shadow:0 18px 50px rgba(20,35,45,.16);overflow:hidden;padding-top:0}
+.card-top{margin:0 -24px;padding:18px 24px;background:linear-gradient(120deg,#1f5f86,#3a9cc0 70%,#62b8c9);color:#fff;display:grid;gap:2px}
+.card-top b{font-family:var(--display);font-size:1.25rem}
+.card-top span{font-size:.85rem;opacity:.92}
+.card .price b{color:var(--accent)}
+.reserve{border-radius:999px;padding:15px;font-size:1.02rem;background:linear-gradient(120deg,#1f5f86,#2a7fa8);box-shadow:0 6px 18px rgba(31,95,134,.3);transition:transform .15s,box-shadow .15s}
+.reserve:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(31,95,134,.35);filter:none}
+.picker{border-radius:14px}
+.save{border-radius:14px;background:var(--crema-2);border-color:color-mix(in srgb,var(--arena) 30%,var(--line))}
+.save svg.i{color:var(--pino)}
+@media (max-width:900px){.card{box-shadow:0 8px 28px rgba(20,35,45,.12)}.card-top{margin:0 -16px;padding:16px}}
+
+/* Fotos de la urbanización y distancias */
+.urb img{border-radius:14px}
+.near{gap:12px}
+.near div{padding:14px;border-radius:14px;background:var(--mar-claro)}
+.near b{font-family:var(--display);color:var(--accent);font-size:1.05rem}
+.tcard{border-radius:16px;box-shadow:0 2px 10px rgba(20,35,45,.05)}
+
+/* Carta de Adrián en tarjeta cálida */
+.carta{max-width:none;border:0;padding:28px;border-radius:20px;background:var(--crema);position:relative;overflow:hidden}
+.carta::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;background:url(/logo/mar-y-pino-simbolo.svg) center/contain no-repeat;opacity:.12;pointer-events:none}
+.carta p{max-width:60ch}
+.carta .firma{color:var(--pino);font-size:1.4rem}
+
+/* Banda a todo el ancho: un día en Sierra Mar */
+.vive{background:linear-gradient(180deg,var(--bg),var(--crema) 18%,var(--crema));padding-block:56px 64px}
+.vive .wrap{display:grid;gap:28px}
+.vive h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--ink)}
+.vive .sub{color:var(--muted);max-width:60ch;margin-top:8px}
+.vive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vive-grid figure{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--line);box-shadow:0 12px 32px rgba(20,35,45,.14)}
+.vive-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.vive-grid figure:hover img{transform:scale(1.05)}
+.vive-grid figcaption{position:absolute;inset:auto 0 0 0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(8,22,32,.78));color:#fff;display:grid;gap:2px}
+.vive-grid figcaption b{font-family:var(--display);font-size:1.2rem}
+.vive-grid figcaption span{font-size:.88rem;opacity:.9}
+.vive-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vive-cta .reserve{width:auto;padding:14px 28px;text-decoration:none;display:inline-block}
+.vive-cta .cbtn.alt{background:var(--surface)}
+@media (max-width:760px){.vive-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.vive-grid figure{flex:0 0 78%;scroll-snap-align:center}}
+
+/* Pie de página oscuro con el logo */
+footer{background:#123a52;color:#cfe0ea;border-top:0;padding-block:44px 32px}
+footer a{color:#fff}
+.foot{display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:start}
+.foot-logo img{height:46px;width:auto;display:block}
+.foot-c{display:grid;gap:10px}
+.foot-c .fc{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600}
+.foot-c .fc a{text-decoration:none}
+.foot-c .fc a:hover{text-decoration:underline}
+.foot-c small{font-size:.8rem;opacity:.8}
+@media (max-width:700px){.foot{grid-template-columns:1fr}}
+@media (max-width:900px){footer{padding-bottom:110px}}
+
+/* Aparición suave al hacer scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.photo img,.vive-grid img,.room img{transition:none}.photo:hover img,.vive-grid figure:hover img{transform:none}}
