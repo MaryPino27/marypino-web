@@ -487,7 +487,7 @@ img{max-width:100%;height:auto}
       <a href="#mosaic">Fotos</a><a href="#dormir">Dormitorios</a><a href="#servicios">Servicios</a><a href="#disponibilidad">Disponibilidad</a><a href="#ubicacion">Ubicación</a><a href="#transporte">Cómo llegar</a><a href="#anfitrion">Sobre mí</a><a href="#normas">Normas</a>
     </nav>
     <a class="chip lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
-    <a class="hbook" href="#reservar"><span id="h-price">85 €</span><small>noche</small><b>Reservar</b></a>
+    <a class="hbook" href="#reservar"><span id="h-price">Reserva directa</span><small hidden>noche</small><b>Reservar</b></a>
   </div>
 </header>
 
@@ -516,7 +516,7 @@ img{max-width:100%;height:auto}
       <button class="photo" type="button" data-go="cocina"><img src="fotos/mini/cocina.jpg" alt="Cocina equipada en blanco" loading="lazy"><span class="cap">Cocina</span></button>
       <button class="all" type="button" id="all"><svg class="i"><use href="#i-grid"/></svg>Mostrar todas las fotos</button>
     </div>
-    <p class="swipe-hint"><span>Desliza para ver más fotos →</span><button type="button" onclick="document.getElementById('all').click()">Ver las 16 fotos</button></p>
+    <p class="swipe-hint"><span>Desliza para ver más fotos →</span><button type="button" onclick="document.getElementById('all').click()">Ver las 15 fotos</button></p>
   </div>
 
   <div class="body">
@@ -708,7 +708,7 @@ img{max-width:100%;height:auto}
     <aside class="side" id="reservar">
       <div class="card">
         <div class="card-top"><b>Reserva directa</b><span>Sin comisiones · hablas con el propietario</span></div>
-        <div class="price"><span><b id="ppn">85 €</b> <small>noche</small></span></div>
+        <div class="price"><span><b id="ppn">Precio según fechas</b> <small hidden>noche</small></span></div>
         <form id="bk" novalidate>
           <div class="picker">
             <div class="row">
@@ -753,7 +753,7 @@ img{max-width:100%;height:auto}
   </div>
 </footer>
 
-<div class="mbar"><div><b id="mb-price">85 € noche</b><small id="mb-dates"></small></div><a class="reserve" href="#reservar" style="text-decoration:none;text-align:center">Reservar</a></div>
+<div class="mbar"><div><b id="mb-price">Reserva directa</b><small id="mb-dates"></small></div><a class="reserve" href="#reservar" style="text-decoration:none;text-align:center">Reservar</a></div>
 
 <dialog id="motor" aria-label="Reserva de Sierra Mar">
   <div class="motor-top"><b>Reserva segura · Sierra Mar</b><span><a id="motor-tab" href="#" target="_blank" rel="noopener">Abrir en otra pestaña</a><button type="button" id="motor-x">Cerrar</button></span></div>
@@ -802,7 +802,8 @@ document.getElementById('gal-x').addEventListener('click',()=>gal.close());
 
 // Tarjeta de reserva
 const eur=n=>n.toLocaleString('es-ES')+' €';
-const day=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)};
+const iso=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+const day=n=>{const t=new Date();t.setDate(t.getDate()+n);return iso(t)};
 const fin=document.getElementById('f-in'),fout=document.getElementById('f-out'),fg=document.getElementById('f-g');
 const lines=document.getElementById('lines'),msg=document.getElementById('msg');
 fin.value=day(21);fout.value=day(26);fin.min=day(0);fout.min=day(1);
@@ -817,7 +818,7 @@ function calc(){
   const fmt=v=>new Date(v).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
   if(!(n>0)){lines.innerHTML='<div><span style="text-decoration:none;color:var(--muted)">Elige una fecha de salida posterior a la llegada.</span></div>';return}
   document.getElementById('mb-dates').textContent=`${fmt(fin.value)} – ${fmt(fout.value)}`;
-  if(!hayPrecio){lines.innerHTML=`<div><span style="text-decoration:none;color:var(--muted)">${n} noches. ${CONFIG.avaibookId?'Pulsa el botón para ver el precio exacto y reservar sin salir de esta web.':'El precio depende de las fechas: pulsa Reservar y te lo confirmamos por WhatsApp.'}</span></div>`;return}
+  if(!hayPrecio){lines.innerHTML=`<div><span style="text-decoration:none;color:var(--muted)">${n} ${n===1?'noche':'noches'}. ${CONFIG.avaibookId?'Pulsa el botón para ver el precio exacto y reservar sin salir de esta web.':'El precio depende de las fechas: pulsa Reservar y te lo confirmamos por WhatsApp.'}</span></div>`;return}
   const base=n*CONFIG.precioNoche,tot=base+CONFIG.limpieza;
   lines.innerHTML=`<div><span>${eur(CONFIG.precioNoche)} x ${n} noches</span><span>${eur(base)}</span></div>
     <div><span>Gastos de limpieza</span><span>${eur(CONFIG.limpieza)}</span></div>
@@ -825,6 +826,11 @@ function calc(){
     <div class="tot"><span>Total</span><span>${eur(tot)}</span></div>`;
   document.getElementById('mb-dates').textContent=`${fmt(fin.value)} – ${fmt(fout.value)}`;
 }
+fin.addEventListener('change',()=>{ // la salida siempre va después de la llegada
+  if(!fin.value)return;
+  const mas=n=>{const t=new Date(fin.value+'T12:00');t.setDate(t.getDate()+n);return iso(t)};
+  fout.min=mas(1);if(!(fout.value>fin.value))fout.value=mas(5);
+});
 [fin,fout,fg].forEach(x=>x.addEventListener('change',calc));calc();
 document.getElementById('bk').addEventListener('submit',e=>{
   e.preventDefault();const n=nights();msg.hidden=false;
